@@ -1,11 +1,25 @@
 import { Experience } from '../../graphql.js';
-import { mockProfile } from '../../mockProfile.js';
+import { mockProfiles } from '../../mockProfile.js';
 export class ExperienceService {
   findAllByProfileId({
     profileId,
   }: {
     profileId: string;
   }): Experience[] | null | undefined {
-    return mockProfile.experience;
+    const profile = mockProfiles?.find((profile) => profile.id === profileId);
+    if (profile) {
+      const { experience } = profile;
+      return experience;
+    } else {
+      return null;
+    }
+  }
+
+  createExperience({
+    experience,
+  }: {
+    experience: Experience[] | null | undefined;
+  }): Experience[] | null | undefined {
+    return experience;
   }
 }

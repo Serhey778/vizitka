@@ -8,6 +8,33 @@
 /* tslint:disable */
 /* eslint-disable */
 
+export class ProfileInput {
+    id: string;
+    name: string;
+    description?: Nullable<string>;
+    links?: Nullable<string[]>;
+    skills?: Nullable<SkillInput[]>;
+    experience?: Nullable<ExperienceInput[]>;
+    projects?: Nullable<ProjectInput[]>;
+}
+
+export class SkillInput {
+    id: string;
+    name: string;
+}
+
+export class ExperienceInput {
+    id: string;
+    company: string;
+    position: string;
+}
+
+export class ProjectInput {
+    id: string;
+    name: string;
+    link: string;
+}
+
 export class Profile {
     id: string;
     name: string;
@@ -37,6 +64,10 @@ export class Project {
 
 export abstract class IQuery {
     abstract profile(profileId: string): Nullable<Profile> | Promise<Nullable<Profile>>;
+}
+
+export abstract class IMutation {
+    abstract createProfile(profileInput: ProfileInput): Nullable<Profile> | Promise<Nullable<Profile>>;
 }
 
 type Nullable<T> = T | null;

@@ -21,7 +21,32 @@ type Project {
   name: String!
   link: String!
 }
-
+input ProfileInput {
+  id: ID!
+  name: String!
+  description: String
+  links: [String!]
+  skills: [SkillInput!]
+  experience: [ExperienceInput!]
+  projects: [ProjectInput!]
+}
+input SkillInput {
+  id: ID!
+  name: String!
+}
+input ExperienceInput {
+  id: ID!
+  company: String!
+  position: String!
+}
+input ProjectInput {
+  id: ID!
+  name: String!
+  link: String!
+}
 type Query {
   profile(profileId: ID!): Profile
+}
+type Mutation {
+  createProfile(profileInput: ProfileInput!): Profile
 }
