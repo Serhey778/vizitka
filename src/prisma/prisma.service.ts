@@ -8,7 +8,7 @@ export class PrismaService
 {
   constructor() {
     const adapter = new PrismaPg({
-      connectionString: process.env['VIZITKA_PRISMA_DATABASE_URL'],
+      connectionString: process.env.VIZITKA_PRISMA_DATABASE_URL,
     });
     super({ adapter });
   }
