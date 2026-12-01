@@ -1,24 +1,12 @@
-import { Skill } from '../../graphql.js';
-import { mockProfiles } from '../../mockProfile.js';
+import { Injectable } from '@nestjs/common';
+import { Prisma, Skill } from '../../../generated/prisma/client.js';
+import { PrismaService } from '../../../prisma/prisma.service.js';
+@Injectable()
 export class SkillsService {
-  findAllByProfileId({
-    profileId,
-  }: {
-    profileId: string;
-  }): Skill[] | null | undefined {
-    const profile = mockProfiles?.find((profile) => profile.id === profileId);
-    if (profile) {
-      const { skills } = profile;
-      return skills;
-    } else {
-      return null;
-    }
-  }
-  createSkills({
-    skills,
-  }: {
-    skills: Skill[] | null | undefined;
-  }): Skill[] | null | undefined {
-    return skills;
+  constructor(private readonly prisma: PrismaService) {}
+  findAllByProfileId() {}
+
+  async createSkills(data: Prisma.SkillCreateManyInput[]): Promise<Skill[]> {
+    return this.prisma.skill.createManyAndReturn({ data });
   }
 }

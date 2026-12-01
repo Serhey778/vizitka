@@ -7,18 +7,33 @@ generator client {
 datasource db {
   provider = "postgres"
 }
-model User {
-  id    Int     @default(autoincrement()) @id
-  email String  @unique
-  name  String?
-  posts Post[]
+model Profile {
+  id          String       @id @default(uuid())
+  name        String
+  description String?
+  links       String[]     @default([])
+  skills      Skill[]
+  experience  Experience[]
+  projects    Project[]
 }
 
-model Post {
-  id        Int      @default(autoincrement()) @id
-  title     String
-  content   String?
-  published Boolean? @default(false)
-  author    User?    @relation(fields: [authorId], references: [id])
-  authorId  Int?
+model Skill {
+  id        String    @id @default(uuid())
+  name      String    
+  profiles  Profile[]
+}
+model Experience {
+  id        String  @id @default(uuid())
+  company   String
+  position  String 
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id        String  @id @default(uuid())
+  name      String
+  link      String
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 }

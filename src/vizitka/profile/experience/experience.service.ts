@@ -1,25 +1,13 @@
-import { Experience } from '../../graphql.js';
-import { mockProfiles } from '../../mockProfile.js';
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../../../prisma/prisma.service.js';
+import { Prisma, Experience } from '../../../generated/prisma/client.js';
+@Injectable()
 export class ExperienceService {
-  findAllByProfileId({
-    profileId,
-  }: {
-    profileId: string;
-  }): Experience[] | null | undefined {
-    const profile = mockProfiles?.find((profile) => profile.id === profileId);
-    if (profile) {
-      const { experience } = profile;
-      return experience;
-    } else {
-      return null;
-    }
-  }
-
-  createExperience({
-    experience,
-  }: {
-    experience: Experience[] | null | undefined;
-  }): Experience[] | null | undefined {
-    return experience;
+  constructor(private readonly prisma: PrismaService) {}
+  findAllByProfileId() {}
+  async createExperience(
+    data: Prisma.ExperienceCreateManyInput[],
+  ): Promise<Experience[]> {
+    return this.prisma.experience.createManyAndReturn({ data });
   }
 }

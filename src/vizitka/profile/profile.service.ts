@@ -1,19 +1,20 @@
-import { Profile, ProfileInput } from '../graphql.js';
-import { mockProfiles } from '../mockProfile.js';
-
+import { PrismaService } from '../../prisma/prisma.service.js';
+import { Prisma, Profile } from '../../generated/prisma/client.js';
+import { Injectable } from '@nestjs/common';
+@Injectable()
 export class ProfileService {
-  findOneById(profileId: string): Profile | null {
-    const profile = mockProfiles?.find((profile) => profile.id === profileId);
-    if (profile) {
-      const { id, name, description, links } = profile;
-      return { id, name, description, links };
-    } else {
-      return null;
-    }
-  }
-  createProfile(profileInput: ProfileInput): Profile {
-    const { id, name, description, links } = profileInput;
-    mockProfiles.push({ id, name, description, links });
-    return { id, name, description, links };
+  constructor(private readonly prisma: PrismaService) {}
+
+  findOneById(profileId: string) {}
+
+  async createProfile(data: Prisma.ProfileCreateInput): Promise<Profile> {
+    return this.prisma.profile.create({
+      data,
+      include: {
+        skills: true,
+        experience: true,
+        projects: true,
+      },
+    });
   }
 }
