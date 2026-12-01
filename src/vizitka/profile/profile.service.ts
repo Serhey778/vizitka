@@ -5,8 +5,52 @@ import { Injectable } from '@nestjs/common';
 export class ProfileService {
   constructor(private readonly prisma: PrismaService) {}
 
-  findOneById(profileId: string) {}
+  async findManyProfiles({
+    first = 10,
+    after,
+  }: {
+    first?: number;
+    after?: string;
+  }) {
+    const profiles = await this.prisma.profile.findMany({
+      take: first + 1,
+      ...(after && {
+        cursor: { id: after },
+        skip: 1,
+      }),
+      orderBy: { id: 'asc' }, //сортировка id профилей по возрвстанию
+      include: {
+        skills: true,
+        experience: true,
+        projects: true,
+      },
+    });
+    const hasNextPage = profiles.length > first; //определяем есть ли следующая страница
+    const edges = profiles.slice(0, first).map((profile) => ({
+      cursor: profile.id,
+      node: profile,
+    }));
+    const totalCount = await this.prisma.profile.count(); //получаем общее количество профилей в db
+    return {
+      totalCount,
+      edges,
+      pageInfo: {
+        hasNextPage,
+        endCursor: edges.length > 0 ? edges[edges.length - 1].cursor : null,
+      },
+    };
+  }
 
+  async findOneProfileById(profileId: string): Promise<Profile | null> {
+    return this.prisma.profile.findUnique({
+      where: { id: profileId },
+      include: {
+        skills: true,
+        experience: true,
+        projects: true,
+      },
+    });
+  }
   async createProfile(data: Prisma.ProfileCreateInput): Promise<Profile> {
     return this.prisma.profile.create({
       data,

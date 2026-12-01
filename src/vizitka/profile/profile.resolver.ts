@@ -1,37 +1,28 @@
-import {
-  Resolver,
-  ResolveField,
-  Parent,
-  Args,
-  Query,
-  Mutation,
-  Context,
-} from '@nestjs/graphql';
+import { Resolver, Args, Query, Mutation } from '@nestjs/graphql';
 import { ProfileService } from './profile.service.js';
-import { ProjectsService } from './projects/projects.service.js';
-import { SkillsService } from './skills/skills.service.js';
-import { ExperienceService } from './experience/experience.service.js';
-import {
-  Profile,
-  ExperienceInput,
-  Skill,
-  ProjectInput,
-  ProfileInput,
-} from '../graphql.js';
-import { profileDataDto } from './profile.dataDto.js';
+import { ProfileInput, ProfileConnection } from '../graphql.js';
+import { profileData } from './profile.data.js';
+import { ParseIntPipe } from '@nestjs/common';
 @Resolver()
 export class ProfileResolver {
-  constructor(
-    private profileService: ProfileService,
-    private skillsService: SkillsService,
-    private experienceService: ExperienceService,
-    private projectsService: ProjectsService,
-  ) {}
+  constructor(private profileService: ProfileService) {}
+  @Query()
+  async getManyProfiles(
+    @Args('first', ParseIntPipe) first?: number,
+    @Args('after') after?: string,
+  ) {
+    return this.profileService.findManyProfiles({ first, after });
+  }
+
+  @Query()
+  async getProfile(@Args('profileId') profileId: string) {
+    return this.profileService.findOneProfileById(profileId);
+  }
   @Mutation()
   async createProfile(
     @Args('profileInput')
     profileInput: ProfileInput,
   ) {
-    return this.profileService.createProfile(profileDataDto(profileInput));
+    return this.profileService.createProfile(profileData(profileInput));
   }
 }

@@ -44,8 +44,26 @@ input ProjectInput {
   name: String!
   link: String!
 }
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type ProfileEdge {
+  cursor: String!
+  node: Profile!
+}
+
+type ProfileConnection {
+  totalCount: Int!
+  edges: [ProfileEdge!]!
+  pageInfo: PageInfo!
+}
 type Query {
-  profile(profileId: ID!): Profile
+  getManyProfiles(first: Int = 10, after: String): ProfileConnection
+}
+type Query {
+  getProfile(profileId: ID!): Profile
 }
 type Mutation {
   createProfile(profileInput: ProfileInput!): Profile

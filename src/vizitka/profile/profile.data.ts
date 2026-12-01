@@ -1,6 +1,6 @@
 import { ProfileInput } from '../graphql.js';
 import { Prisma } from '../../generated/prisma/client.js';
-export const profileDataDto = (
+export const profileData = (
   profileInput: ProfileInput,
 ): Prisma.ProfileCreateInput => {
   return {

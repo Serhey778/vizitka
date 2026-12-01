@@ -62,8 +62,26 @@ export class Project {
     link: string;
 }
 
+export class PageInfo {
+    hasNextPage: boolean;
+    endCursor?: Nullable<string>;
+}
+
+export class ProfileEdge {
+    cursor: string;
+    node: Profile;
+}
+
+export class ProfileConnection {
+    totalCount: number;
+    edges: ProfileEdge[];
+    pageInfo: PageInfo;
+}
+
 export abstract class IQuery {
-    abstract profile(profileId: string): Nullable<Profile> | Promise<Nullable<Profile>>;
+    abstract getManyProfiles(first?: Nullable<number>, after?: Nullable<string>): Nullable<ProfileConnection> | Promise<Nullable<ProfileConnection>>;
+
+    abstract getProfile(profileId: string): Nullable<Profile> | Promise<Nullable<Profile>>;
 }
 
 export abstract class IMutation {
