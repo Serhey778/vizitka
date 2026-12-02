@@ -1,4 +1,4 @@
-import { Profile } from './graphql.js';
+import { Profile } from './graphql/graphql.js';
 
 export const mockProfiles: Profile[] = [
   {

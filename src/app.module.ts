@@ -8,28 +8,9 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ProfileModule } from './vizitka/profile/profile.module.js';
+import { VizitkaModule } from './vizitka/vizitka.module.js';
 @Module({
-  imports: [
-    GraphQLModule.forRoot<ApolloDriverConfig>({
-      driver: ApolloDriver,
-      graphiql: false,
-      plugins: [ApolloServerPluginLandingPageLocalDefault()],
-      context: ({ req, res }: { req: Request; res: Response }) => ({
-        req,
-        res,
-      }),
-      subscriptions: {
-        'graphql-ws': true,
-      },
-      typePaths: ['./**/*.graphql'],
-      definitions: {
-        path: join(process.cwd(), 'src/vizitka/graphql.ts'),
-        outputAs: 'class',
-      },
-    }),
-    ProfileModule,
-    ConfigModule.forRoot({ isGlobal: true }),
-  ],
+  imports: [VizitkaModule],
   controllers: [AppController],
   providers: [AppService],
 })
