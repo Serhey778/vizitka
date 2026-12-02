@@ -88,7 +88,7 @@ export class ProfileConnection {
 }
 
 export abstract class IQuery {
-    abstract getManyProfiles(first?: Nullable<number>, after?: Nullable<string>): Nullable<ProfileConnection> | Promise<Nullable<ProfileConnection>>;
+    abstract getManyProfiles(first?: Nullable<number>, after?: Nullable<string>, query?: Nullable<string>): Nullable<ProfileConnection> | Promise<Nullable<ProfileConnection>>;
 
     abstract getProfile(profileId: string): Nullable<Profile> | Promise<Nullable<Profile>>;
 }

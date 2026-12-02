@@ -10,8 +10,9 @@ export class ProfileResolver {
   async getManyProfiles(
     @Args('first', ParseIntPipe) first?: number,
     @Args('after') after?: string,
+    @Args('query') query?: string,
   ) {
-    return this.profileService.findManyProfiles({ first, after });
+    return this.profileService.findManyProfiles({ first, after, query });
   }
 
   @Query()

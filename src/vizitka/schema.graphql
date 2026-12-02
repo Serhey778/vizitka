@@ -69,7 +69,11 @@ type ProfileConnection {
   pageInfo: PageInfo!
 }
 type Query {
-  getManyProfiles(first: Int = 10, after: String): ProfileConnection
+  getManyProfiles(
+    first: Int = 10
+    after: String
+    query: String
+  ): ProfileConnection
 }
 type Query {
   getProfile(profileId: ID!): Profile

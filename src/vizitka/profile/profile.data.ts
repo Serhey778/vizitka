@@ -85,3 +85,39 @@ export const profileUpdate = (
     }),
   };
 };
+export const where = (query: string): Prisma.ProfileWhereInput => {
+  return query
+    ? {
+        OR: [
+          { name: { contains: query, mode: 'insensitive' } },
+          { description: { contains: query, mode: 'insensitive' } },
+
+          {
+            skills: {
+              some: { name: { contains: query, mode: 'insensitive' } },
+            },
+          },
+          {
+            experience: {
+              some: {
+                OR: [
+                  { company: { contains: query, mode: 'insensitive' } },
+                  { position: { contains: query, mode: 'insensitive' } },
+                ],
+              },
+            },
+          },
+          {
+            projects: {
+              some: {
+                OR: [
+                  { name: { contains: query, mode: 'insensitive' } },
+                  { link: { contains: query, mode: 'insensitive' } },
+                ],
+              },
+            },
+          },
+        ],
+      }
+    : {};
+};

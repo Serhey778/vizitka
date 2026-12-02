@@ -1,6 +1,7 @@
 import { PrismaService } from '../../prisma/prisma.service.js';
 import { Prisma, Profile } from '../../generated/prisma/client.js';
 import { Injectable } from '@nestjs/common';
+import { where } from './profile.data.js';
 @Injectable()
 export class ProfileService {
   constructor(private readonly prisma: PrismaService) {}
@@ -8,11 +9,14 @@ export class ProfileService {
   async findManyProfiles({
     first = 10,
     after,
+    query = '',
   }: {
     first?: number;
     after?: string;
+    query?: string;
   }) {
     const profiles = await this.prisma.profile.findMany({
+      where: where(query),
       take: first + 1,
       ...(after && {
         cursor: { id: after },
@@ -28,7 +32,7 @@ export class ProfileService {
     const hasNextPage = profiles.length > first; //определяем есть ли следующая страница
     const edges = profiles.slice(0, first).map((profile) => ({
       cursor: profile.id,
-      node: profile,
+      profile,
     }));
     const totalCount = await this.prisma.profile.count(); //получаем общее количество профилей в db
     return {
