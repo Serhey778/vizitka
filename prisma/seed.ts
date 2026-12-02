@@ -4,7 +4,7 @@ import { PrismaPg } from '@prisma/adapter-pg';
 import { mockProfiles } from './mockProfile.js';
 
 const adapter = new PrismaPg({
-  connectionString: process.env['VIZITKA_PRISMA_DATABASE_URL'],
+  connectionString: process.env['PRISMA_DATABASE_URL'],
 });
 export const seedPrisma = new PrismaClient({ adapter });
 // Удаляем данные из всех таблиц
