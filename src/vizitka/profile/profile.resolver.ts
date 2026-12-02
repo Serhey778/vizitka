@@ -2,13 +2,13 @@ import { Resolver, Args, Query, Mutation } from '@nestjs/graphql';
 import { ProfileService } from './profile.service.js';
 import { ProfileInput, UpdateProfileInput } from '../graphql/graphql.js';
 import { profileData, profileUpdate } from './profile.data.js';
-import { ParseIntPipe } from '@nestjs/common';
+
 @Resolver()
 export class ProfileResolver {
   constructor(private profileService: ProfileService) {}
   @Query()
   async getManyProfiles(
-    @Args('first', ParseIntPipe) first?: number,
+    @Args('first') first?: number,
     @Args('after') after?: string,
     @Args('query') query?: string,
   ) {

@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ProfileModule } from './profile/profile.module.js';
 import { VizitkaController } from './vizitka.controller.js';
-import { VizitkaService } from './vizitka.service.js';
 @Module({
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
@@ -18,12 +17,11 @@ import { VizitkaService } from './vizitka.service.js';
         path: join(process.cwd(), 'src/vizitka/graphql/graphql.ts'),
         outputAs: 'class',
       },
-      path: '/vizitka/graphql',
+      path: '/vizitka',
     }),
     ProfileModule,
     ConfigModule.forRoot({ isGlobal: true }),
   ],
   controllers: [VizitkaController],
-  providers: [VizitkaService],
 })
 export class VizitkaModule {}
