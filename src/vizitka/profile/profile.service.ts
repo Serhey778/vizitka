@@ -61,4 +61,18 @@ export class ProfileService {
       },
     });
   }
+  async updateProfile(
+    id: string,
+    data: Prisma.ProfileUpdateInput,
+  ): Promise<Profile> {
+    return this.prisma.profile.update({
+      where: { id },
+      data,
+      include: {
+        skills: true,
+        experience: true,
+        projects: true,
+      },
+    });
+  }
 }

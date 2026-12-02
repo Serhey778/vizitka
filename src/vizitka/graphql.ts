@@ -35,6 +35,15 @@ export class ProjectInput {
     link: string;
 }
 
+export class UpdateProfileInput {
+    name?: Nullable<string>;
+    description?: Nullable<string>;
+    links?: Nullable<string[]>;
+    skills?: Nullable<SkillInput[]>;
+    experience?: Nullable<ExperienceInput[]>;
+    projects?: Nullable<ProjectInput[]>;
+}
+
 export class Profile {
     id: string;
     name: string;
@@ -86,6 +95,8 @@ export abstract class IQuery {
 
 export abstract class IMutation {
     abstract createProfile(profileInput: ProfileInput): Nullable<Profile> | Promise<Nullable<Profile>>;
+
+    abstract updateProfile(profileId: string, updateProfileInput: UpdateProfileInput): Nullable<Profile> | Promise<Nullable<Profile>>;
 }
 
 type Nullable<T> = T | null;

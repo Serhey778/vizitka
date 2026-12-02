@@ -1,4 +1,4 @@
-import { ProfileInput } from '../graphql.js';
+import { ProfileInput, UpdateProfileInput } from '../graphql.js';
 import { Prisma } from '../../generated/prisma/client.js';
 export const profileData = (
   profileInput: ProfileInput,
@@ -7,7 +7,7 @@ export const profileData = (
     id: profileInput.id,
     name: profileInput.name,
     description: profileInput.description,
-    links: profileInput.links === null ? undefined : profileInput.links,
+    links: profileInput.links ?? undefined,
     // Оборачиваем связи в операции
     skills: {
       create:
@@ -38,5 +38,50 @@ export const profileData = (
               link: project.link,
             })),
     },
+  };
+};
+export const profileUpdate = (
+  updateProfileInput: UpdateProfileInput,
+): Prisma.ProfileUpdateInput => {
+  return {
+    name: updateProfileInput.name ?? undefined,
+    description: updateProfileInput.description ?? undefined,
+    links: updateProfileInput.links ?? undefined,
+    ...(updateProfileInput.skills != null && {
+      skills: {
+        set: updateProfileInput.skills
+          ? updateProfileInput.skills?.map((skill) => ({
+              id: skill?.id,
+              name: skill?.name,
+            }))
+          : undefined,
+      },
+    }),
+    ...(updateProfileInput.experience != null && {
+      experience: {
+        deleteMany: {},
+        create:
+          updateProfileInput.experience === null
+            ? undefined
+            : updateProfileInput.experience?.map((exp) => ({
+                id: exp?.id,
+                company: exp?.company,
+                position: exp?.position,
+              })),
+      },
+    }),
+    ...(updateProfileInput.projects != null && {
+      projects: {
+        deleteMany: {},
+        create:
+          updateProfileInput.projects === null
+            ? undefined
+            : updateProfileInput.projects?.map((project) => ({
+                id: project?.id,
+                name: project?.name,
+                link: project?.link,
+              })),
+      },
+    }),
   };
 };

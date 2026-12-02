@@ -44,6 +44,15 @@ input ProjectInput {
   name: String!
   link: String!
 }
+input UpdateProfileInput {
+  name: String
+  description: String
+  links: [String!]
+  skills: [SkillInput!]
+  experience: [ExperienceInput!]
+  projects: [ProjectInput!]
+}
+
 type PageInfo {
   hasNextPage: Boolean!
   endCursor: String
@@ -67,4 +76,10 @@ type Query {
 }
 type Mutation {
   createProfile(profileInput: ProfileInput!): Profile
+}
+type Mutation {
+  updateProfile(
+    profileId: ID!
+    updateProfileInput: UpdateProfileInput!
+  ): Profile
 }

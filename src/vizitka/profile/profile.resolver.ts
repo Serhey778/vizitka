@@ -1,7 +1,7 @@
 import { Resolver, Args, Query, Mutation } from '@nestjs/graphql';
 import { ProfileService } from './profile.service.js';
-import { ProfileInput, ProfileConnection } from '../graphql.js';
-import { profileData } from './profile.data.js';
+import { ProfileInput, UpdateProfileInput } from '../graphql.js';
+import { profileData, profileUpdate } from './profile.data.js';
 import { ParseIntPipe } from '@nestjs/common';
 @Resolver()
 export class ProfileResolver {
@@ -24,5 +24,16 @@ export class ProfileResolver {
     profileInput: ProfileInput,
   ) {
     return this.profileService.createProfile(profileData(profileInput));
+  }
+  @Mutation()
+  async updateProfile(
+    @Args('profileId') profileId: string,
+    @Args('updateProfileInput')
+    updateProfileInput: UpdateProfileInput,
+  ) {
+    return this.profileService.updateProfile(
+      profileId,
+      profileUpdate(updateProfileInput),
+    );
   }
 }
