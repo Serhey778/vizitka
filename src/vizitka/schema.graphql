@@ -60,7 +60,7 @@ type PageInfo {
 
 type ProfileEdge {
   cursor: String!
-  node: Profile!
+  profile: Profile!
 }
 
 type ProfileConnection {
@@ -82,4 +82,7 @@ type Mutation {
     profileId: ID!
     updateProfileInput: UpdateProfileInput!
   ): Profile
+}
+type Mutation {
+  deleteProfile(profileId: ID!): Profile
 }

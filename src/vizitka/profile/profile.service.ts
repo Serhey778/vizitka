@@ -75,4 +75,14 @@ export class ProfileService {
       },
     });
   }
+  async deleteProfile(profileId: string): Promise<Profile | null> {
+    return this.prisma.profile.delete({
+      where: { id: profileId },
+      include: {
+        skills: true,
+        experience: true,
+        projects: true,
+      },
+    });
+  }
 }

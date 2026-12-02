@@ -78,7 +78,7 @@ export class PageInfo {
 
 export class ProfileEdge {
     cursor: string;
-    node: Profile;
+    profile: Profile;
 }
 
 export class ProfileConnection {
@@ -97,6 +97,8 @@ export abstract class IMutation {
     abstract createProfile(profileInput: ProfileInput): Nullable<Profile> | Promise<Nullable<Profile>>;
 
     abstract updateProfile(profileId: string, updateProfileInput: UpdateProfileInput): Nullable<Profile> | Promise<Nullable<Profile>>;
+
+    abstract deleteProfile(profileId: string): Nullable<Profile> | Promise<Nullable<Profile>>;
 }
 
 type Nullable<T> = T | null;

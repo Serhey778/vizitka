@@ -36,4 +36,8 @@ export class ProfileResolver {
       profileUpdate(updateProfileInput),
     );
   }
+  @Mutation()
+  async deleteProfile(@Args('profileId') profileId: string) {
+    return this.profileService.deleteProfile(profileId);
+  }
 }
