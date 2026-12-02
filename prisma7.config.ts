@@ -8,6 +8,6 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts', // или 'node prisma/seed.js'
   },
   datasource: {
-    url: process.env['VIZITKA_PRISMA_DATABASE_URL'],
+    url: process.env['PRISMA_DATABASE_URL'],
   },
 });
