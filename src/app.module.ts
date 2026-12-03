@@ -14,9 +14,9 @@ import { ProfileModule } from './vizitka/profile/profile.module.js';
       driver: ApolloDriver,
       graphiql: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
-      typePaths: ['./**/*.graphql'],
+      typePaths: [join(__dirname, 'vizitka/graphql/schema.graphql')],
       definitions: {
-        path: join(process.cwd(), 'src/vizitka/graphql/graphql.ts'),
+        path: join(__dirname, 'vizitka/graphql/graphql.ts'),
         outputAs: 'class',
       },
     }),
