@@ -12,8 +12,8 @@
     "@apollo/protobufjs": true
   },
   "scripts": {
-    "postinstall": "prisma migrate deploy && prisma generate && tsx prisma/seed.ts",
-    "build": "nest build",
+    "postinstall": "tsx prisma/seed.ts",
+    "build": "prisma migrate deploy && prisma generate && nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
