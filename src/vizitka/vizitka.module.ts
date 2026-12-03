@@ -12,7 +12,7 @@ import { VizitkaController } from './vizitka.controller.js';
       driver: ApolloDriver,
       graphiql: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
-      typePaths: ['./**/*.graphql'],
+      typePaths: [join(__dirname, '**/*.graphql')],
       definitions: {
         path: join(process.cwd(), 'src/vizitka/graphql/graphql.ts'),
         outputAs: 'class',
