@@ -19,7 +19,7 @@ async function createApp() {
   });
 
   app.enableShutdownHooks();
-  app.enableCsrfProtection();
+  // app.enableCsrfProtection();
 
   await app.init(); // ВАЖНО: init(), а не listen()
   return app;
