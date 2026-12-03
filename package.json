@@ -12,7 +12,7 @@
     "@apollo/protobufjs": true
   },
   "scripts": {
-    "postinstall": "prisma migrate deploy && prisma db seed && prisma generate",
+    "postinstall": "prisma migrate deploy && prisma generate",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
