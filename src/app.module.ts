@@ -20,6 +20,7 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       graphiql: false,
+      introspection: true,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
       typeDefs,
       ...(isDev && {
