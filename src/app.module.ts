@@ -30,14 +30,14 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
       }),
     }),
     ConfigModule.forRoot({ isGlobal: true }),
-    ThrottlerModule.forRoot({
-      throttlers: [
-        {
-          ttl: 60000,
-          limit: 20,
-        },
-      ],
-    }),
+    // ThrottlerModule.forRoot({
+    //   throttlers: [
+    //     {
+    //       ttl: 60000,
+    //       limit: 20,
+    //     },
+    //   ],
+    // }),
     ProfileModule,
   ],
   controllers: [AppController],
