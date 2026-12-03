@@ -49,12 +49,14 @@ export const profileUpdate = (
     links: updateProfileInput.links ?? undefined,
     ...(updateProfileInput.skills != null && {
       skills: {
-        set: updateProfileInput.skills
-          ? updateProfileInput.skills?.map((skill) => ({
-              id: skill?.id,
-              name: skill?.name,
-            }))
-          : undefined,
+        deleteMany: {},
+        create:
+          updateProfileInput.skills === null
+            ? undefined
+            : updateProfileInput.skills?.map((skill) => ({
+                id: skill?.id,
+                name: skill?.name,
+              })),
       },
     }),
     ...(updateProfileInput.experience != null && {
