@@ -12,15 +12,14 @@
     "@apollo/protobufjs": true
   },
   "scripts": {
-    "postinstall": "npx tsx prisma/seed.ts",
-    "build": "prisma migrate deploy && prisma generate && nest build",
+    "build": "prisma generate && prisma migrate deploy && nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "oxlint --type-aware src/ test/",
+    "lint": "oxlint --type-awaretting50 src/ test/",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
