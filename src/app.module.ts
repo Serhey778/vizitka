@@ -16,7 +16,7 @@ import { ProfileModule } from './vizitka/profile/profile.module.js';
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
       typePaths: ['./src/**/*.graphql'],
       definitions: {
-        path: join(process.cwd(), 'src/**/graphql.ts'),
+        path: join(process.cwd(), 'src/graphql.ts'),
         outputAs: 'class',
       },
     }),
