@@ -8,6 +8,11 @@
   "type": "module",
   "scripts": {
     "postinstall": "prisma generate",
+    "allowScripts": {
+      "prisma": true,
+      "@prisma/engines": true,
+      "@apollo/protobufjs": true
+    },
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
