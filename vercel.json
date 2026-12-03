@@ -1,7 +1,7 @@
 {
   "functions": {
-    "dist/main.js": {
-      "includeFiles": ["dist/**/*.graphql"]
+    "main.js": {
+      "includeFiles": "dist/**/*.graphql"
     }
   }
 }
