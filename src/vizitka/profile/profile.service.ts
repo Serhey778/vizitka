@@ -1,4 +1,4 @@
-import { PrismaService } from '../../prisma/prisma.service.js';
+import { PrismaService } from '../../prisma-module/prisma.service.js';
 import { Prisma, Profile } from '../../generated/prisma/client.js';
 import { Injectable } from '@nestjs/common';
 import { where } from './profile.data.js';
