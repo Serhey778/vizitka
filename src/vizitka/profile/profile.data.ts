@@ -1,4 +1,4 @@
-import { ProfileInput, UpdateProfileInput } from '../graphql/graphql.js';
+import { ProfileInput, UpdateProfileInput } from '../../graphql.js';
 import { Prisma } from '../../generated/prisma/client.js';
 export const profileData = (
   profileInput: ProfileInput,

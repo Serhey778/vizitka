@@ -1,4 +1,4 @@
-import { Profile } from '../src/vizitka/graphql/graphql.js';
+import { Profile } from '../src/graphql.js';
 
 export const mockProfiles = [
   {
