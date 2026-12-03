@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 export const definitionsFactory = new GraphQLDefinitionsFactory();
 definitionsFactory.generate({
-  typePaths: ['./**/*.graphql'],
-  path: join(process.cwd(), './graphql.ts'),
+  typePaths: [join(process.cwd(), 'src/**/*.graphql')],
+  path: join(process.cwd(), 'src/graphql.ts'),
   outputAs: 'class',
 });

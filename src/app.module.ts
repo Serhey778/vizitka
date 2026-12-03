@@ -8,19 +8,27 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'node:path';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ProfileModule } from './vizitka/profile/profile.module.js';
+import { readFileSync } from 'node:fs';
+
+const typeDefs = readFileSync(
+  new URL('./schema.graphql', import.meta.url),
+  'utf8',
+);
+const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
 @Module({
   imports: [
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       graphiql: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
-      typePaths: ['./**/*.graphql'],
-      definitions: {
-        path: join(process.cwd(), 'src/graphql.ts'),
-        outputAs: 'class',
-      },
+      typeDefs,
+      ...(isDev && {
+        definitions: {
+          path: join(process.cwd(), 'src/graphql.ts'),
+          outputAs: 'class' as const,
+        },
+      }),
     }),
-    ProfileModule,
     ConfigModule.forRoot({ isGlobal: true }),
     ThrottlerModule.forRoot({
       throttlers: [
@@ -31,7 +39,6 @@ import { ProfileModule } from './vizitka/profile/profile.module.js';
       ],
     }),
     ProfileModule,
-    ConfigModule.forRoot({ isGlobal: true }),
   ],
   controllers: [AppController],
   providers: [AppService],
