@@ -1,6 +1,6 @@
 import { Resolver, Args, Query, Mutation } from '@nestjs/graphql';
 import { ProfileService } from './profile.service.js';
-import { ProfileInput, UpdateProfileInput } from '../graphql/graphql.js';
+import { ProfileInput, UpdateProfileInput } from '../../graphql.js';
 import { profileData, profileUpdate } from './profile.data.js';
 
 @Resolver()
