@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/main.js": {
+    "src/main.ts": {
       "includeFiles": "dist/**/*.graphql"
     }
   }
