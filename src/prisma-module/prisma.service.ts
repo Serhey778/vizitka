@@ -1,16 +1,20 @@
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '../generated/prisma/client.js';
-import { PrismaPg } from '@prisma/adapter-pg';
-
+import { createSerializedAdapter } from './custom-prisma-pg-adapter.js';
+import 'dotenv/config';
 @Injectable()
 export class PrismaService
   extends PrismaClient
   implements OnModuleInit, OnModuleDestroy
 {
   constructor() {
-    const adapter = new PrismaPg({
-      connectionString: process.env['PRISMA_DATABASE_URL'],
-    });
+    const connectionString = process.env['PRISMA_DATABASE_URL'] ?? '';
+
+    const adapter = {
+      adapterName: 'serialized-prisma-pg',
+      provider: 'postgres' as const,
+      connect: () => createSerializedAdapter(connectionString),
+    };
     super({ adapter });
   }
 
