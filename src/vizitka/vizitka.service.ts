@@ -12,8 +12,6 @@ export class VizitkaService {
     });
     //делаем новое подключение клиента к db, чтобы не было гонки на одном соединении с запросами graphql
     const seed = new PrismaClient({ adapter });
-    // Удаляем данные из всех таблиц
-    await seed.$executeRaw`TRUNCATE TABLE "Experience", "Project", "Skill", "Profile" RESTART IDENTITY CASCADE;`;
     try {
       // Удаляем данные из всех таблиц базы данных
       await seed.$executeRaw`TRUNCATE TABLE "Experience", "Project", "Skill", "Profile" RESTART IDENTITY CASCADE;`;
