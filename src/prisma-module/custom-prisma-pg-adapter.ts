@@ -1,4 +1,5 @@
 import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from 'pg';
 import type {
   SqlDriverAdapter,
   Transaction,
@@ -7,7 +8,15 @@ import type {
 export async function createSerializedAdapter(
   connectionString: string,
 ): Promise<SqlDriverAdapter> {
-  const base = new PrismaPg({ connectionString });
+  const pool = new Pool({
+    connectionString,
+    max: 10,
+    connectionTimeoutMillis: 5_000,
+    idleTimeoutMillis: 30_000,
+    statement_timeout: 15_000,
+  });
+  const base = new PrismaPg(pool);
+
   const adapter = await base.connect();
 
   const originalStartTransaction = adapter.startTransaction.bind(adapter);
