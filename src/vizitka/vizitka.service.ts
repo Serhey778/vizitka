@@ -1,17 +1,25 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma-module/prisma.service.js';
+import 'dotenv/config';
+import { PrismaClient } from '../generated/prisma/client.js';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { mockProfiles } from './mockProfile.js';
+
 @Injectable()
 export class VizitkaService {
-  constructor(private readonly prisma: PrismaService) {}
   async seedDB(): Promise<string> {
+    const adapter = new PrismaPg({
+      connectionString: process.env['PRISMA_DATABASE_URL'],
+    });
+    //делаем новое подключение клиента к db, чтобы не было гонки на одном соединении с запросами graphql
+    const seed = new PrismaClient({ adapter });
+    // Удаляем данные из всех таблиц
+    await seed.$executeRaw`TRUNCATE TABLE "Experience", "Project", "Skill", "Profile" RESTART IDENTITY CASCADE;`;
     try {
       // Удаляем данные из всех таблиц базы данных
-      await this.prisma
-        .$executeRaw`TRUNCATE TABLE "Experience", "Project", "Skill", "Profile" RESTART IDENTITY CASCADE;`;
+      await seed.$executeRaw`TRUNCATE TABLE "Experience", "Project", "Skill", "Profile" RESTART IDENTITY CASCADE;`;
       //засееваем базу данных моковыми профилями
       for (const profile of mockProfiles) {
-        await this.prisma.profile.create({
+        await seed.profile.create({
           data: {
             id: profile.id,
             name: profile.name,
