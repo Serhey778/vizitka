@@ -11,7 +11,7 @@ import { ProfileModule } from './vizitka/profile/profile.module.js';
 import { readFileSync } from 'node:fs';
 
 const typeDefs = readFileSync(
-  new URL('./schema.graphql', import.meta.url),
+  new URL('./graphql/schema.graphql', import.meta.url),
   'utf8',
 );
 const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
@@ -21,11 +21,12 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
       driver: ApolloDriver,
       graphiql: false,
       introspection: true,
+      path: '/vizitka',
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
       typeDefs,
       ...(isDev && {
         definitions: {
-          path: join(process.cwd(), 'src/graphql.ts'),
+          path: join(process.cwd(), 'src/graphql/graphql.ts'),
           outputAs: 'class' as const,
         },
       }),

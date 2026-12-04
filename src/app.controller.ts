@@ -9,4 +9,8 @@ export class AppController {
   getHello(): string {
     return this.appService.getHello();
   }
+  @Get('seed')
+  async seedDB(): Promise<string> {
+    return await this.appService.seedDB();
+  }
 }
