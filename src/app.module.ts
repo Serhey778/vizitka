@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { ProfileModule } from './vizitka/profile/profile.module.js';
 import { readFileSync } from 'node:fs';
-
+import { PrismaModule } from './prisma-module/prisma.module.js';
 const typeDefs = readFileSync(
   new URL('./graphql/schema.graphql', import.meta.url),
   'utf8',
@@ -41,6 +41,7 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
       ],
     }),
     ProfileModule,
+    PrismaModule,
   ],
   controllers: [AppController],
   providers: [AppService],
