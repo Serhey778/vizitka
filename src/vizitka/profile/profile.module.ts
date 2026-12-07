@@ -32,6 +32,7 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
     }),
     SpecScribeModule.forRoot({
       path: '/docs',
+      enableDocs: true,
     }),
     PrismaModule,
   ],
