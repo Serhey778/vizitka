@@ -29,6 +29,7 @@ The service electronic business card project is built using Node.js, the NestJS 
 
 # GraphQL schema for a business card profile:
 
+```
 type Profile {
 id: ID!
 name: String!
@@ -121,9 +122,11 @@ updateProfileInput: UpdateProfileInput!
 type Mutation {
 deleteProfile(profileId: ID!): Profile
 }
+```
 
 # Database schema (Prisma ORM):
 
+```
 generator client {
 provider = "prisma-client"
 output = "../src/generated/prisma"
@@ -144,7 +147,7 @@ projects Project[]
 
 model Skill {
 id String @id @default(uuid())
-name String  
+name String
 profileId String
 profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 }
@@ -163,8 +166,9 @@ link String
 profileId String
 profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 }
+```
 
 # App endpoints:
 
-$/vizitka - A GraphQL endpoint that allows for retrieving (with pagination and search), creating, updating, and deleting digital business card profiles. It is an Apollo Sandbox.
-$/vizitka/seed - A REST API endpoint that automatically seeds the database with mock profiles, while also deleting any existing data from all tables!!!!
+$/vizitka A GraphQL endpoint that allows for retrieving (with pagination and search), creating, updating, and deleting digital business card profiles. It is an Apollo Sandbox.
+$/vizitka/seed A REST API endpoint that automatically seeds the database with mock profiles, while also deleting any existing data from all tables!!!!
