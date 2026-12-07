@@ -20,10 +20,23 @@
 </p>
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+<title> Vizitka</title>
 
 ## Description
 
 The service electronic business card project is built using Node.js, the NestJS framework, and GraphQL, with Prisma as the ORM (connected to a PostgreSQL database). It serves as an open API that allows for the storage, retrieval, creation, editing, and deletion of electronic business cards.
+
+## Running the App in Development Mode.
+
+- Navigate to the root directory of the project.
+- Open new terminal window.
+- Install dependencies by running the following command:
+  `npm install`
+- Run App in the development mode with hot reload feature:
+  `npm run start:dev`
+- Server will be running at the 'http:/127.0.0.1:3000/'('http:/localhost:3000/').
+- Open your browser and enter the above URL.
+- The application is ready to work.
 
 ## Documentation
 
