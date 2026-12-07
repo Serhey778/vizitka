@@ -171,4 +171,4 @@ profile Profile @relation(fields: [profileId], references: [id], onDelete: Casca
 # App endpoints:
 
 - `/vizitka` A GraphQL endpoint that allows for retrieving (with pagination and search), creating, updating, and deleting digital business card profiles. It is an Apollo Sandbox.
-- `/vizitka/` Seed A REST API endpoint that automatically seeds the database with mock profiles, while also deleting any existing data from all tables!!!!
+- `/vizitka/seed` A REST API endpoint that automatically seeds the database with mock profiles, while also deleting any existing data from all tables!!!!
