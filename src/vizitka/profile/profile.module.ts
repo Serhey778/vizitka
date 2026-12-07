@@ -7,6 +7,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { readFileSync } from 'node:fs';
 import { PrismaModule } from '../../prisma-module/prisma.module.js';
+import { SpecScribeModule } from 'specscribe';
 
 const typeDefs = readFileSync(
   new URL('../../graphql/schema.graphql', import.meta.url),
@@ -28,6 +29,9 @@ const isDev = process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
           outputAs: 'class' as const,
         },
       }),
+    }),
+    SpecScribeModule.forRoot({
+      path: '/docs',
     }),
     PrismaModule,
   ],
