@@ -12,7 +12,7 @@
     "@apollo/protobufjs": true
   },
   "scripts": {
-    "postinstall": "prisma migrate deploy && prisma generate && npx specscribe test src --generate -o scenarios/",
+    "postinstall": "prisma migrate deploy && prisma generate && specscribe generate src -o openapi.json",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
