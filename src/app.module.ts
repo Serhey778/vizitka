@@ -6,10 +6,8 @@ import { PrismaModule } from './prisma-module/prisma.module.js';
 import { ProfileModule } from './vizitka/profile/profile.module.js';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ConfigModule } from '@nestjs/config';
-import { SpecScribeModule } from 'specscribe';
 @Module({
   imports: [
-    SpecScribeModule.forRoot({ enableDocs: false }),
     VizitkaModule,
     PrismaModule,
     ProfileModule,
