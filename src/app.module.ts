@@ -9,7 +9,7 @@ import { ConfigModule } from '@nestjs/config';
 import { SpecScribeModule } from 'specscribe';
 @Module({
   imports: [
-    SpecScribeModule.forRoot({ enableDocs: true }),
+    SpecScribeModule.forRoot({ enableDocs: false }),
     VizitkaModule,
     PrismaModule,
     ProfileModule,
