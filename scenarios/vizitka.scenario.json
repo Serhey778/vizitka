@@ -1,0 +1,17 @@
+{
+  "name": "Vizitka flow",
+  "baseUrl": "http://localhost:3000",
+  "steps": [
+    {
+      "name": "seedDB",
+      "request": {
+        "method": "GET",
+        "path": "/vizitka/seed"
+      },
+      "expect": {
+        "status": 200,
+        "matchesSpec": true
+      }
+    }
+  ]
+}

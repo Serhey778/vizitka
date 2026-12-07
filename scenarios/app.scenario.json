@@ -1,0 +1,17 @@
+{
+  "name": "App flow",
+  "baseUrl": "http://localhost:3000",
+  "steps": [
+    {
+      "name": "getHello",
+      "request": {
+        "method": "GET",
+        "path": "/"
+      },
+      "expect": {
+        "status": 200,
+        "matchesSpec": true
+      }
+    }
+  ]
+}
