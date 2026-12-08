@@ -12,12 +12,12 @@ export class ProfileResolver {
     @Args('after') after?: string,
     @Args('query') query?: string,
   ) {
-    return this.profileService.findManyProfiles({ first, after, query });
+    return this.profileService.getManyProfiles({ first, after, query });
   }
 
   @Query()
   async getProfile(@Args('profileId') profileId: string) {
-    return this.profileService.findOneProfileById(profileId);
+    return this.profileService.getProfile(profileId);
   }
   @Mutation()
   async createProfile(

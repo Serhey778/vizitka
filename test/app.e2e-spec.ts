@@ -5,25 +5,23 @@ import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
 
 describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
+  let mockApp: INestApplication<App>;
 
   beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
+    const mockAppModule: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
 
-    app = moduleFixture.createNestApplication();
-    await app.init();
+    mockApp = mockAppModule.createNestApplication();
+    await mockApp.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  it('/ (GET)', async () => {
+    const res = await request(mockApp.getHttpServer()).get('/').expect(200);
+    expect(res.text).toContain('To run ApolloSandbox, navigate to the path:');
   });
 
   afterEach(async () => {
-    await app.close();
+    await mockApp.close();
   });
 });

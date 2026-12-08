@@ -3,7 +3,7 @@ import { PrismaService } from './prisma-module/prisma.service.js';
 @Injectable()
 export class AppService {
   constructor(private readonly prisma: PrismaService) {}
-  getHello(): string {
+  startApp(): string {
     return `
     <!doctype html>
     <html lang="ru">

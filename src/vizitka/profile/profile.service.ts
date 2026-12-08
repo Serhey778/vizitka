@@ -6,7 +6,7 @@ import { where } from './profile.data.js';
 export class ProfileService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findManyProfiles({
+  async getManyProfiles({
     first = 10,
     after,
     query = '',
@@ -45,7 +45,7 @@ export class ProfileService {
     };
   }
 
-  async findOneProfileById(profileId: string): Promise<Profile | null> {
+  async getProfile(profileId: string): Promise<Profile | null> {
     return this.prisma.profile.findUnique({
       where: { id: profileId },
       include: {

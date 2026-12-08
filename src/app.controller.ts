@@ -7,7 +7,7 @@ export class AppController {
 
   @Get()
   @Header('Content-Type', 'text/html; charset=utf-8')
-  getHello(): string {
-    return this.appService.getHello();
+  startApp(): string {
+    return this.appService.startApp();
   }
 }
